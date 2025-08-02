@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALiZ Restaurant</title>
+    <link rel="stylesheet" href="./font-awesome/css/all.css">
+    <link rel="stylesheet" href="./bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="./styles/index-style.css">
+</head>
+<body>
+    <header class="d-flex align-items-center">
+        <h1><a href="#">علیز</a></h1>
+        <a href="#breakfast">صبحانه</a>
+        <a href="#lunch-dinner">ناهار/شام</a>
+        <a href="#dessert">دسر</a>
+        <span class="d-flex">
+            <a class="order" href="#">ثبت سفارش</a>
+        </span>
+        
+        <div id="hamburger-menu">
+            <span></span> <span></span> <span></span>
+        </div>
+        <div id="menu-overlay">
+            <div id="menu" class="center-align-menu">
+                <form id="search-form">
+                    <div class="form-group">
+                      <input type="text" name="search" placeholder="جستجو...">
+                      <button type="submit">جستجو</button>
+                    </div>
+                </form>
+                <div id="menu-items"></div>
+                <ul>                                      
+                    <li>
+                        <button class="menu-button" id="reserve-table-btn" onclick="openReservationForm()">رزرو میز</button>
+                    </li>
+                    <div id="reservation-form">
+                        <h2>فرم رزرو میز</h2>
+                        <label for="customer-name">نام مشتری:</label>
+                        <input type="text" id="customer-name" required><br><br>
+                        <label for="reservation-date">تاریخ رزرو:</label>
+                        <input type="date" id="reservation-date" required><br><br>
+                        <label for="reservation-time">زمان رزرو:</label>
+                        <input type="time" id="reservation-time" required><br><br>
+                        <button onclick="reserveTable()">رزرو</button>
+                    </div>
+                    <li>
+                        <button  class="menu-button" onclick="showReservations()">لیست رزروی ها</button>
+                    </li>
+                    <li> 
+                        <button class="menu-button" id="manage-employees-btn">مدیریت کارکنان</button>
+                    </li>
+                    <li>
+                        <a class="order-list menu-button" href="order-list.html">لیست سفارشات</a>
+                    </li>
+                </ul> 
+            </div>
+        </div> 
+    </header> 
+    <div class="line"></div>
+    <!-- breakFast -->
+    <section id="breakfast"></section>
+    <h1 class="text-center mt-5 extrabold">صبحانه</h1>
+    <div class="breakfast">
+        <span class="breakfast-span d-flex">
+            <img src="./img/iranian-breakfast.jpg" alt="">
+        </span>
+        <p class="text-center"> سینی دلنواز : 600000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="سینی دلنواز" data-price="600000">افزودن به سفارش</button> 
+        <span class="breakfast-span">
+            <img src="./img/Haleem.jpg" alt="">
+        </span>
+        <p class="text-center">حلیم داغ : 150000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="حلیم داغ" data-price="150000">افزودن به سفارش</button>
+        <span class="breakfast-span">
+           <img src="./img/omlet2.jpeg" alt=""> 
+        </span>
+        <p class="text-center">املت : 150000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="املت" data-price="150000">افزودن به سفارش</button>
+    </div>
+    <hr>
+    <!-- lunch & dinner -->
+    <section id="lunch-dinner"></section>
+    <h1 class="text-center mt-5 extrabold">ناهار و شام</h1>
+    <div class="lunch-dinner">
+        <span class="lunch-dinner-span d-flex">
+            <img src="./img/ch-gardan.jpg" alt="">
+        </span>
+        <p class="text-center">  چلو گردن : 750000 تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="چلو گردن" data-price="750000">افزودن به سفارش</button> 
+        <span class="lunch-dinner-span">
+            <img src="./img/kh-mahicheh.jpg" alt="">
+        </span>
+        <p class="text-center">ماهیچه : 700000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="ماهیچه" data-price="700000">افزودن به سفارش</button> 
+        <span class="lunch-dinner-span">
+           <img src="./img/shishlik.jpg" alt=""> 
+        </span>
+        <p class="text-center">شیشلیگ : 900000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="شیشلیگ" data-price="900000">افزودن به سفارش</button> 
+    </div>
+    <hr>
+    <!-- dessert -->
+    <section id="dessert"></section>
+    <h1 class="text-center mt-5 mb-5 extrabold">دسر</h1>
+    <div class="dissert">
+        <span class="dissert-span d-flex mb-5">
+            <img src="./img/desert.jpg" alt="">
+        </span>
+        <p class="text-center ">ژله کارامل : 190000 تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="ژله کارامل" data-price="190000">افزودن به سفارش</button> 
+        <span class="dissert-span ">
+            <img src="./img/desert3.jpg" alt="">
+        </span>
+        <p class="text-center ">تیرامیسو : 210000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto" data-item="تیرامیسو" data-price="210000">افزودن به سفارش</button>  
+        <span class="dissert-span mb-5">
+            <img src="./img/desert2.jpg" alt=""> 
+        </span>
+        <p class="text-center">کیک کاکائویی : 160000  تومان</p>
+        <button class="add-to-order-button d-flex m-auto"  data-item="کیک کاکائویی" data-price="160000">افزودن به سفارش</button>
+    </div>
+    <hr>
+    <div id="success-message" class="success-message" style="display: none;">سفارش شما با موفقیت ثبت شد</div>
+    <footer>
+        <div>
+            <div class="me-5 mb-4 mt-5 contact-us">ارتباط با ما </div>
+            <div class="me-5 contact-us">شماره تماس : 09301982808</div>
+            <div class="social-media me-5 mt-3 contact-us">فضای مجازی : <img src="./img/Telegram_logo.svg" alt=""><img src="./img/Instagram_logo_2016.svg.webp" alt=""> </div>
+            <div class="me-5 mt-3 contact-us"> جیمیل : <a class="contact-us" href="">alirezaazari400@gmail.com</a></div>
+        </div>
+        <div class="me-5 w-25 mt-5">
+            <div class="our-mission">ماموریت ما :</div>
+            <div class="footer-p">ما، به‌بهانه خوردن غذایی خوش‌طعم یا قهوه‌ای دل‌چسب، آدم‌ها را دورِ هم جمع می‌کنیم؛ آدم‌هایی که عزیزترینِ همدیگرند یا برای کار و تلاشی دسته‌جمعی گِرد هم می‌آیند. چه شوقی عمیق‌تر از نزدیک‌کردن آدم‌ها به یکدیگر؟ و چه هدفی والاتر از «خاطره‌ساز»بودن؟ </div> 
+        </div>
+    </footer>
+    <div class="line-footer"></div>
+    <div class="d-flex justify-content-center mt-4 text-warning h3">تمام حقوق اين وب‌سايت برای رستوران <a class="h1 text-danger" href="">علیز</a> است.</div>
+
+
+
+
+
+
+
+
+<script src='./scripts/index-script.js'></script>
+</body>
+</html>

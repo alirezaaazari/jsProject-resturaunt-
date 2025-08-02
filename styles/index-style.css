@@ -1,0 +1,384 @@
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+*{
+    font-family:fa-brands ;
+    src: url(../fonts/fa-brands-400.woff2) format(woff2);
+}
+
+@font-face {
+    font-family:boldd ;
+    src: url(../fonts/IRANSansX-bold.woff) format(woff);
+}
+
+@font-face {
+    font-family: demibold ;
+    src: url(../fonts/IRANSansX-demibold.woff) format(woff);
+}
+
+@font-face {
+    font-family: extrabold ;
+    src: url(../fonts/IRANSansX-extrabold.woff) format(woff);
+}
+
+@font-face {
+    font-family: regular ;
+    src: url(../fonts/IRANSansX-regular.woff) format(woff);
+}
+
+a{
+    text-decoration: none;
+    color: rgb(136, 119, 119);
+}
+
+header a:not(h1 a){
+    margin-inline:9.5rem;
+    justify-content: center;
+    display: flex;
+    color:black;
+}
+
+header h1 a{
+    color: brown;
+}
+
+header a{
+    font-family: regular;
+    display: flex;
+    align-items: center;
+}
+
+
+#hamburger-menu {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    width: 2rem;
+    height: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index:10; 
+}
+
+#hamburger-menu span {
+    display: block;
+    width: 2rem;
+    height: 3px;
+    background: black;
+    border-radius: 1px;
+    transition: transform 0.3s ease-in-out;
+     
+}
+
+#hamburger-menu.open span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg); 
+}
+
+#hamburger-menu.open span:nth-child(2) {
+    opacity: 0; 
+}
+
+#hamburger-menu.open span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg); 
+}
+
+#menu-overlay {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(186, 184, 184, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition:opacity 0.3s ease-in-out;
+    pointer-events: none;
+    z-index: 9; 
+}
+
+#menu-overlay.open {
+    opacity: 1;
+    pointer-events: none;
+}
+
+#menu {
+    background: white;
+    width: 60vw;
+    height: 80vh;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    border-radius: 5px; 
+}
+
+#menu ul{
+    list-style: none;
+    margin-top: 5rem;
+    padding: 0; 
+}
+
+#menu li {
+    margin-bottom: 20px; 
+}
+
+form{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 60%;
+    height: 30px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: sans-serif;
+    color: #999;
+    font-style: italic; 
+}
+button[type="submit"]{
+    border-radius: 5px;
+    color:white;
+    background-color: rgb(45, 213, 45);
+}
+
+.menu-button {
+    border: none;
+    background-color: #2775ff;
+    color: white;
+    padding: 1rem 2rem;
+    font-family: sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+.menu-button:hover {
+    background-color: #0052cc;
+}
+
+#menu.open {
+    display: block;
+    opacity: 1;
+    transition: opacity .3s ease-in-out;
+}
+
+#menu-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+  
+#hamburger-menu.open span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg); 
+}
+  
+#hamburger-menu.open span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+.order-button{
+    background-color: rgb(10, 186, 10);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-family: sans-serif;
+    border-radius: 5px;
+    cursor: pointer;
+    transition:background-color 0.3s ease-in-out;
+    margin-top: 2rem; 
+}
+
+ 
+#menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+  
+.center-align-menu ul li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; 
+}
+
+#menu {
+    width: 80%;
+    max-width: 600px; 
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.line{
+    height: 1px;
+    width: 100%;
+    background-color: rgb(226, 224, 224);
+    margin-top: 1rem;
+}
+
+.extrabold{
+    font-family: extrabold;
+}
+
+.order{
+    background-color: rgb(56, 167, 56);
+    padding: .5rem;
+    border-radius: 3px;
+    color: white;
+}
+
+.breakfast img{
+    margin-block: 4rem;
+}
+
+.breakfast-span img{
+    width: 30rem;
+    height: 20rem;
+}
+
+.breakfast-span{
+    justify-content: center;
+    display: flex;
+}
+
+.breakfast p{
+    font-family:boldd;
+}
+
+.lunch-dinner-span{
+    justify-content: center;
+    display: flex;
+}
+
+.lunch-dinner img{
+    width: 35rem;
+    height: 27rem;
+}
+
+.dissert-span{
+    justify-content: center;
+    display: flex;
+}
+
+.dissert-span img{
+    width: 30rem;
+    height: 20rem;
+}
+
+.social-media img{
+    width: 1.75rem;
+    cursor: pointer;
+    margin-inline:.4rem;
+}
+
+footer{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.line-footer{
+    background-color: gray;
+    width: 80vw;
+    height: 1px;
+    display: flex;
+    margin: 0% auto;
+}
+
+.footer-p{
+    line-height: 2.3rem;
+    font-family: demibold;
+}
+.our-mission{
+    font-family:demibold;
+}
+
+.contact-us{
+    font-family:demibold ;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.order-count{
+    display: flex;
+    justify-content: center;
+}
+
+#reservation-form {
+    display: none;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#reservation-form h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#reservation-form label {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+#reservation-form input[type="text"],
+#reservation-form input[type="date"],
+#reservation-form input[type="time"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#reservation-form button {
+    padding: 10px 20px;
+    background-color: #2775ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#reservation-form button:hover {
+    background-color: #0052cc;
+}
+
+
+#reservation-form{
+    display: none;
+    position: fixed;
+    top: 51%;
+    left: 63%; 
+    transform: translate(-50%, -50%);
+}
+
+
